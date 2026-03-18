@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía Solar — Argira Station</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #0a0e0f;
+    --bg2:     #111618;
+    --bg3:     #181e20;
+    --gold:    #c8a96e;
+    --gold2:   #e8c98e;
+    --cream:   #e8dcc8;
+    --muted:   #6a7075;
+    --dim:     #2a3035;
+    --green:   #5a9e78;
+    --teal:    #7eb8a0;
+    --red:     #c87e7e;
+    --blue:    #5a8fc8;
+    --orange:  #c8956e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Source Sans 3', sans-serif;
+    width: 900px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0f1a1c 0%, #1a2a2e 50%, #0f1a1c 100%);
+    border-bottom: 1px solid var(--gold);
+    padding: 40px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.08);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.12);
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 32px 48px;
+    border-bottom: 1px solid var(--dim);
+  }
+  .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  /* ── LAYOUTS GRID ── */
+  .layouts-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .layout-card {
+    text-align: center;
+  }
+  .spiral-svg {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 8px;
+    display: block;
+  }
+  .layout-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+  .layout-k {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .layout-u {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .layout-u-label {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── METRICS ROW ── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .metric-box {
+    background: var(--bg2);
+    border: 1px solid var(--dim);
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .metric-box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.7;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--dim);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-name { font-size: 12px; color: var(--cream); }
+  .metric-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ── ASI BARS ── */
+  .asi-bars { display: flex; flex-direction: column; gap: 8px; }
+  .asi-row { display: flex; align-items: center; gap: 10px; }
+  .asi-label {
+    font-size: 11px;
+    color: var(--cream);
+    width: 90px;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .asi-bar-wrap {
+    flex: 1;
+    background: var(--dim);
+    height: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .asi-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0s;
+  }
+  .asi-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    width: 44px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── D_N MINI CHART ── */
+  .dn-chart { position: relative; }
+  .dn-note {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .dn-note strong { color: var(--gold); font-style: normal; }
+
+  /* ── DIOPHANTINE ── */
+  .cf-table { width: 100%; border-collapse: collapse; }
+  .cf-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+    padding: 6px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--dim);
+    opacity: 0.7;
+  }
+  .cf-table td {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cream);
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--dim);
+  }
+  .cf-table tr:last-child td { border-bottom: none; }
+  .highlight-row td { color: var(--gold); }
+  .anomaly { color: var(--red) !important; }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-left { font-size: 11px; color: var(--muted); line-height: 1.7; }
+  .footer-left strong { color: var(--gold); font-weight: 600; }
+  .footer-doi {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* ── TRADE-OFF CALLOUT ── */
+  .callout {
+    background: linear-gradient(135deg, rgba(200,169,110,0.06), rgba(200,169,110,0.02));
+    border-left: 2px solid var(--gold);
+    padding: 16px 20px;
+    margin-top: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout p {
+    font-size: 12px;
+    color: var(--cream);
+    line-height: 1.7;
+  }
+  .callout strong { color: var(--gold); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-label">Argira Station · Jose Ranero García · Feb 2026</div>
+  <h1>Disposiciones <span>k-nacci</span><br>para Campos Solares</h1>
+  <div class="header-sub">Análisis comparativo: Fibonacci, Tribonacci, Tetranacci vs Grid, Hexagonal, Halton, Sobol<br>Datos verificados · v7 · DOI 10.5281/zenodo.18758919</div>
+</div>
+
+<!-- SECTION 1: LAYOUTS + UNIFORMIDAD -->
+<div class="section">
+  <div class="section-title">01 — Uniformidad de distribución (U%) · N=300 paneles</div>
+  <div class="layouts-grid">
+
+    <!-- Fibonacci -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#c8a96e" stroke-width="0.6" opacity="0.3"/>
+        <script>/* dots generated below */</script>
+        <!-- Fibonacci dots -->
+        <g id="fib-dots" fill="#c8a96e"></g>
+      </svg>
+      <div class="layout-name">Fibonacci</div>
+      <div class="layout-k">k = 2</div>
+      <div class="layout-u" style="color:#c8a96e">98.86%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+    <!-- Tribonacci -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#7eb8a0" stroke-width="0.6" opacity="0.3"/>
+        <g id="tri-dots" fill="#7eb8a0"></g>
+      </svg>
+      <div class="layout-name">Tribonacci</div>
+      <div class="layout-k">k = 3</div>
+      <div class="layout-u" style="color:#7eb8a0">95.39%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+    <!-- Tetranacci -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#c87e7e" stroke-width="0.6" opacity="0.3"/>
+        <g id="tet-dots" fill="#c87e7e"></g>
+      </svg>
+      <div class="layout-name">Tetranacci</div>
+      <div class="layout-k">k = 4</div>
+      <div class="layout-u" style="color:#c87e7e">80.16%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+    <!-- Grid -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#5a8fc8" stroke-width="0.6" opacity="0.3"/>
+        <g id="grid-dots" fill="#5a8fc8"></g>
+      </svg>
+      <div class="layout-name">Cuadrícula</div>
+      <div class="layout-k">Grid</div>
+      <div class="layout-u" style="color:#5a8fc8">100.00%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+    <!-- Hexagonal -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#9e7ec8" stroke-width="0.6" opacity="0.3"/>
+        <g id="hex-dots" fill="#9e7ec8"></g>
+      </svg>
+      <div class="layout-name">Hexagonal</div>
+      <div class="layout-k">Hex</div>
+      <div class="layout-u" style="color:#9e7ec8">100.00%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+    <!-- Halton -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#4ab8d0" stroke-width="0.6" opacity="0.3"/>
+        <g id="hal-dots" fill="#4ab8d0"></g>
+      </svg>
+      <div class="layout-name">Halton</div>
+      <div class="layout-k">base 2</div>
+      <div class="layout-u" style="color:#4ab8d0">79.70%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+    <!-- Sobol -->
+    <div class="layout-card">
+      <svg class="spiral-svg" viewBox="-110 -110 220 220">
+        <circle cx="0" cy="0" r="105" fill="none" stroke="#a0c870" stroke-width="0.6" opacity="0.3"/>
+        <g id="sob-dots" fill="#a0c870"></g>
+      </svg>
+      <div class="layout-name">Sobol</div>
+      <div class="layout-k">1D</div>
+      <div class="layout-u" style="color:#a0c870">79.70%</div>
+      <div class="layout-u-label">Uniformidad</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2: THREE METRICS -->
+<div class="section">
+  <div class="section-title">02 — Tres métricas clave v7</div>
+  <div class="two-col">
+
+    <!-- Defectos de borde -->
+    <div class="metric-box">
+      <div class="metric-box-title">Defectos de borde (%)</div>
+      <div class="metric-row">
+        <span class="metric-name">Cuadrícula</span>
+        <span class="metric-val" style="color:#5a8fc8">0.00%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Fibonacci k=2</span>
+        <span class="metric-val" style="color:#c8a96e">6.98%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Halton</span>
+        <span class="metric-val" style="color:#4ab8d0">20.00%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Hexagonal</span>
+        <span class="metric-val" style="color:#9e7ec8">29.73%</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Tribonacci k=3</span>
+        <span class="metric-val" style="color:#7eb8a0">69.77%</span>
+      </div>
+      <div style="margin-top:12px; font-size:10px; color:var(--muted); line-height:1.5;">
+        Método corregido: μ<sub>int</sub> + 1.5σ<br>
+        Reemplaza fórmula Poisson (daba 100% falso)
+      </div>
+    </div>
+
+    <!-- Discrepancia Weyl -->
+    <div class="metric-box">
+      <div class="metric-box-title">Discrepancia D*_N a N=5000</div>
+      <div class="metric-row">
+        <span class="metric-name">Fibonacci k=2</span>
+        <span class="metric-val" style="color:#c8a96e">0.000441</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Sobol</span>
+        <span class="metric-val" style="color:#a0c870">0.000487</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Tetranacci k=4</span>
+        <span class="metric-val" style="color:#c87e7e">0.000901</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name" style="color:var(--red)">Tribonacci k=3</span>
+        <span class="metric-val" style="color:var(--red)">0.005087 ⚠</span>
+      </div>
+      <div style="margin-top:12px; font-size:10px; color:var(--muted); line-height:1.5;">
+        Tribonacci: anomalía por coeficiente CF a₉=152<br>
+        Resonancia racional visible en N≈158
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 3: ASI SOLAR -->
+<div class="section">
+  <div class="section-title">03 — Modelo solar v2 · Almería 37°N · GCR=0.35 · Inclinación 30°</div>
+
+  <div class="asi-bars">
+    <div class="asi-row">
+      <div class="asi-label">Grid</div>
+      <div class="asi-bar-wrap"><div class="asi-bar" style="width:76.4%;background:#5a8fc8"></div></div>
+      <div class="asi-val" style="color:#5a8fc8">4.087%</div>
+    </div>
+    <div class="asi-row">
+      <div class="asi-label">Hexagonal</div>
+      <div class="asi-bar-wrap"><div class="asi-bar" style="width:80.2%;background:#9e7ec8"></div></div>
+      <div class="asi-val" style="color:#9e7ec8">4.291%</div>
+    </div>
+    <div class="asi-row">
+      <div class="asi-label">Tribonacci k=3</div>
+      <div class="asi-bar-wrap"><div class="asi-bar" style="width:81.1%;background:#7eb8a0"></div></div>
+      <div class="asi-val" style="color:#7eb8a0">4.343%</div>
+    </div>
+    <div class="asi-row">
+      <div class="asi-label">Fibonacci k=2</div>
+      <div class="asi-bar-wrap"><div class="asi-bar" style="width:84.0%;background:#c8a96e"></div></div>
+      <div class="asi-val" style="color:#c8a96e">4.499%</div>
+    </div>
+    <div class="asi-row">
+      <div class="asi-label">Tetranacci k=4</div>
+      <div class="asi-bar-wrap"><div class="asi-bar" style="width:100%;background:#c87e7e"></div></div>
+      <div class="asi-val" style="color:#c87e7e">5.351%</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>Trade-off central:</strong> Fibonacci minimiza la discrepancia angular (D*_N = 0.000441, uniformidad máxima)
+      pero tiene mayor pérdida por sombra que la Cuadrícula (4.499% vs 4.087%).
+      La Cuadrícula es óptima en sombra porque sus filas se alinean con la trayectoria solar Norte–Sur.
+      <strong>Ninguna disposición domina en todas las métricas simultáneamente.</strong>
+    </p>
+  </div>
+</div>
+
+<!-- SECTION 4: DIOPHANTINE -->
+<div class="section">
+  <div class="section-title">04 — Teoría diofántica · Fracciones continuas de α/2π</div>
+  <table class="cf-table">
+    <thead>
+      <tr>
+        <th>Secuencia</th>
+        <th>α/2π</th>
+        <th>CF (primeros coef.)</th>
+        <th>Resonancia</th>
+        <th>Escala D*_N</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td>φ golden k=2</td>
+        <td>0.381966</td>
+        <td>[0; 2, 1, 1, 1, 1, ...]</td>
+        <td>—  óptimo</td>
+        <td>N⁻⁰·⁹⁰</td>
+      </tr>
+      <tr>
+        <td class="anomaly">φ₃ tribonacci k=3</td>
+        <td>0.295598</td>
+        <td>[0; 3, 2, 1, 1, 1, <span class="anomaly">152</span>, ...]</td>
+        <td><span class="anomaly">a₉=152 → N≈158</span></td>
+        <td class="anomaly">N⁻⁰·¹⁸ ⚠</td>
+      </tr>
+      <tr>
+        <td>φ₄ tetranacci k=4</td>
+        <td>0.269143</td>
+        <td>[0; 3, 1, 2, 1, 1, 16, ...]</td>
+        <td>a₆=16 → N≈26</td>
+        <td>N⁻⁰·⁹⁷</td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:14px; font-size:11px; color:var(--muted); line-height:1.7;">
+    Un coeficiente grande en la fracción continua de α indica una <em>resonancia racional</em>:
+    el ángulo de divergencia queda "atrapado" cerca de una fracción simple p/q,
+    creando alineaciones periódicas que destruyen la uniformidad a escala N≈q.
+    El ángulo dorado φ evita esto porque todos sus coeficientes CF son iguales a 1 — el mínimo posible.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">
+    <strong>Argira Station</strong> · Jose Ranero García<br>
+    K-nacci Solar Layouts — Version 7 · February 2026<br>
+    Ref: Duffie & Beckman (2013) · NOAA Solar Equations · Weyl (1916)
+  </div>
+  <div class="footer-doi">
+    DOI 10.5281/zenodo.18758919<br>
+    CC BY 4.0<br>
+    v7 → v6: 10.5281/zenodo.18740184
+  </div>
+</div>
+
+<script>
+// Generate spiral dots via JS into SVG groups
+function vogel(phiK, N, scale) {
+  const alpha = 2 * Math.PI / (phiK * phiK);
+  const pts = [];
+  for (let n = 1; n <= N; n++) {
+    const r = scale * Math.sqrt(n);
+    const t = n * alpha;
+    pts.push([r * Math.cos(t), r * Math.sin(t)]);
+  }
+  return pts;
+}
+
+function knacciRoot(k) {
+  let x = 2.0 - 0.5/k;
+  for (let i = 0; i < 200; i++) {
+    let f = Math.pow(x,k), fp = k*Math.pow(x,k-1);
+    for (let j = 0; j < k; j++) { f -= Math.pow(x,j); }
+    for (let j = 1; j < k; j++) { fp -= j*Math.pow(x,j-1); }
+    x -= f/fp;
+  }
+  return x;
+}
+
+function renderDots(groupId, pts, r=3.5) {
+  const g = document.getElementById(groupId);
+  if (!g) return;
+  pts.forEach(([x,y]) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', x.toFixed(1));
+    c.setAttribute('cy', y.toFixed(1));
+    c.setAttribute('r', r);
+    g.appendChild(c);
+  });
+}
+
+function gridPts(N, scale) {
+  const pts = [];
+  const side = Math.ceil(Math.sqrt(N * 1.3));
+  const spacing = scale * 2 / side;
+  for (let i = 0; i < side && pts.length < N; i++) {
+    for (let j = 0; j < side && pts.length < N; j++) {
+      const x = -scale + i * spacing + spacing/2;
+      const y = -scale + j * spacing + spacing/2;
+      if (Math.sqrt(x*x+y*y) < scale*0.96) pts.push([x,y]);
+    }
+  }
+  return pts.slice(0,N);
+}
+
+function hexPts(N, scale) {
+  const pts = [];
+  const d = scale * 1.9 / Math.sqrt(N);
+  const dx = d, dy = d * Math.sqrt(3)/2;
+  for (let row = -20; row <= 20 && pts.length < N*1.5; row++) {
+    for (let col = -20; col <= 20 && pts.length < N*1.5; col++) {
+      const x = col * dx + (row % 2) * dx/2;
+      const y = row * dy;
+      if (Math.sqrt(x*x+y*y) < scale*0.96) pts.push([x,y]);
+    }
+  }
+  return pts.slice(0,N);
+}
+
+function haltonPts(N, scale) {
+  const pts = [];
+  function halton1d(n,b) {
+    let f=1,r=0,nn=n;
+    while(nn>0){f/=b;r+=f*(nn%b);nn=Math.floor(nn/b);}
+    return r;
+  }
+  for (let n = 1; n <= N*3; n++) {
+    const r = scale * 0.96 * Math.sqrt(halton1d(n,2));
+    const t = 2*Math.PI*halton1d(n,3);
+    pts.push([r*Math.cos(t), r*Math.sin(t)]);
+  }
+  return pts.slice(0,N);
+}
+
+function sobolPts(N, scale) {
+  // Simple Van der Corput base 2+3 mapped to disk
+  const pts = [];
+  function vdc(n,b){let f=1,r=0,nn=n;while(nn>0){f/=b;r+=f*(nn%b);nn=Math.floor(nn/b);}return r;}
+  for (let n = 1; n <= N*3; n++) {
+    const r = scale * 0.96 * Math.sqrt(vdc(n,2));
+    const t = 2*Math.PI*vdc(n,5);
+    pts.push([r*Math.cos(t), r*Math.sin(t)]);
+  }
+  return pts.slice(0,N);
+}
+
+const N = 80, S = 95;
+const phi2 = knacciRoot(2), phi3 = knacciRoot(3), phi4 = knacciRoot(4);
+
+renderDots('fib-dots', vogel(phi2, N, S), 3.8);
+renderDots('tri-dots', vogel(phi3, N, S), 3.8);
+renderDots('tet-dots', vogel(phi4, N, S), 3.8);
+renderDots('grid-dots', gridPts(N, S), 3.8);
+renderDots('hex-dots', hexPts(N, S), 3.8);
+renderDots('hal-dots', haltonPts(N, S), 3.8);
+renderDots('sob-dots', sobolPts(N, S), 3.8);
+</script>
+</body>
+</html>
